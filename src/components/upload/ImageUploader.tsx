@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Upload, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
-export const ImageUploader = () => {
+interface ImageUploaderProps {
+  onFilesSelected: (files: File[]) => void;
+}
+
+export const ImageUploader = ({ onFilesSelected }: ImageUploaderProps) => {
   const [dragActive, setDragActive] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
 
@@ -24,7 +27,11 @@ export const ImageUploader = () => {
     const droppedFiles = Array.from(e.dataTransfer.files).filter(file => 
       file.type.startsWith("image/")
     );
-    setFiles(prev => [...prev, ...droppedFiles]);
+    setFiles(prev => {
+      const newFiles = [...prev, ...droppedFiles];
+      onFilesSelected(newFiles);
+      return newFiles;
+    });
   };
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,12 +39,20 @@ export const ImageUploader = () => {
       const selectedFiles = Array.from(e.target.files).filter(file => 
         file.type.startsWith("image/")
       );
-      setFiles(prev => [...prev, ...selectedFiles]);
+      setFiles(prev => {
+        const newFiles = [...prev, ...selectedFiles];
+        onFilesSelected(newFiles);
+        return newFiles;
+      });
     }
   };
 
   const removeFile = (index: number) => {
-    setFiles(prev => prev.filter((_, i) => i !== index));
+    setFiles(prev => {
+      const newFiles = prev.filter((_, i) => i !== index);
+      onFilesSelected(newFiles);
+      return newFiles;
+    });
   };
 
   return (
