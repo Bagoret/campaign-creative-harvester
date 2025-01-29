@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Preview } from "@/components/preview/Preview";
 import { StepIndicator } from "@/components/steps/StepIndicator";
-import { AdConfigForm } from "@/components/forms/AdConfigForm";
+import { AdConfigForm, AdConfig } from "@/components/forms/AdConfigForm";
 
 const STEPS = [
   { title: "Upload", description: "Upload your images" },
@@ -20,7 +20,7 @@ const Index = () => {
   const [showPreview, setShowPreview] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [selectedCampaigns, setSelectedCampaigns] = useState<string[]>([]);
-  const [adConfig, setAdConfig] = useState({
+  const [adConfig, setAdConfig] = useState<AdConfig>({
     headline: "",
     primaryText: "",
     description: "",

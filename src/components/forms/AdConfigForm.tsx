@@ -1,17 +1,17 @@
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-interface AdConfigFormProps {
-  onChange: (config: AdConfig) => void;
-  config: AdConfig;
-}
-
-interface AdConfig {
+export interface AdConfig {
   headline: string;
   primaryText: string;
   description?: string;
   callToAction: string;
   destinationUrl: string;
+}
+
+interface AdConfigFormProps {
+  onChange: (config: AdConfig) => void;
+  config: AdConfig;
 }
 
 const CTA_OPTIONS = [
@@ -52,7 +52,7 @@ export const AdConfigForm = ({ onChange, config }: AdConfigFormProps) => {
       <div>
         <label className="text-sm font-medium">Description (Optional)</label>
         <Input
-          value={config.description}
+          value={config.description || ""}
           onChange={(e) => handleChange("description", e.target.value)}
           placeholder="Enter a description"
           className="mt-1"
