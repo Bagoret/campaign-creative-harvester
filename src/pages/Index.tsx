@@ -1,8 +1,12 @@
 import { MetaAuthButton } from "@/components/auth/MetaAuthButton";
 import { ImageUploader } from "@/components/upload/ImageUploader";
 import { CampaignList } from "@/components/campaigns/CampaignList";
+import { AdAccountSelector } from "@/components/accounts/AdAccountSelector";
+import { useMetaAuth } from "@/contexts/MetaAuthContext";
 
 const Index = () => {
+  const { isAuthenticated } = useMetaAuth();
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white border-b">
@@ -15,23 +19,33 @@ const Index = () => {
       </header>
 
       <main className="container py-8">
-        <div className="grid md:grid-cols-12 gap-8">
-          {/* Left sidebar */}
-          <div className="md:col-span-4 lg:col-span-3">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h2 className="text-lg font-semibold mb-4">Campaigns</h2>
-              <CampaignList />
-            </div>
-          </div>
+        {isAuthenticated ? (
+          <div className="space-y-8">
+            <AdAccountSelector />
+            <div className="grid md:grid-cols-12 gap-8">
+              <div className="md:col-span-4 lg:col-span-3">
+                <div className="bg-white p-6 rounded-lg shadow-sm">
+                  <h2 className="text-lg font-semibold mb-4">Campaigns</h2>
+                  <CampaignList />
+                </div>
+              </div>
 
-          {/* Main content */}
-          <div className="md:col-span-8 lg:col-span-9">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h2 className="text-lg font-semibold mb-4">Upload Images</h2>
-              <ImageUploader />
+              <div className="md:col-span-8 lg:col-span-9">
+                <div className="bg-white p-6 rounded-lg shadow-sm">
+                  <h2 className="text-lg font-semibold mb-4">Upload Images</h2>
+                  <ImageUploader />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="text-center py-12">
+            <h2 className="text-xl font-semibold mb-4">Connect your Meta Account to get started</h2>
+            <p className="text-gray-600 mb-8">
+              You'll need to connect your Meta account to access your campaigns and upload images.
+            </p>
+          </div>
+        )}
       </main>
     </div>
   );
