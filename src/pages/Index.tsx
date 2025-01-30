@@ -68,11 +68,11 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b">
+    <div className="min-h-screen bg-shopify-yellow">
+      <header className="bg-black text-white border-b border-black">
         <div className="container py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-meta-blue">Meta Ads Manager</h1>
+            <h1 className="text-2xl font-mono">Meta Ads Manager</h1>
             <AdAccountSelector />
           </div>
         </div>
@@ -83,17 +83,17 @@ const Index = () => {
           <StepIndicator currentStep={currentStep} steps={STEPS} />
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm p-6">
+        <div className="bg-white rounded-none border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           {currentStep === 0 && (
             <div>
-              <h2 className="text-lg font-semibold mb-4">Upload Images</h2>
+              <h2 className="text-lg font-mono mb-4">Upload Images</h2>
               <ImageUploader onFilesSelected={handleFilesSelected} />
             </div>
           )}
 
           {currentStep === 1 && (
             <div>
-              <h2 className="text-lg font-semibold mb-4">Select Campaigns</h2>
+              <h2 className="text-lg font-mono mb-4">Select Campaigns</h2>
               <CampaignList 
                 onSelect={handleCampaignSelect} 
                 selectedCampaigns={selectedCampaigns} 
@@ -103,7 +103,7 @@ const Index = () => {
 
           {currentStep === 2 && (
             <div>
-              <h2 className="text-lg font-semibold mb-4">Configure Ads</h2>
+              <h2 className="text-lg font-mono mb-4">Configure Ads</h2>
               <AdConfigForm 
                 config={adConfig}
                 onChange={setAdConfig}
@@ -113,7 +113,7 @@ const Index = () => {
 
           {currentStep === 3 && (
             <div>
-              <h2 className="text-lg font-semibold mb-4">Review</h2>
+              <h2 className="text-lg font-mono mb-4">Review</h2>
               <Preview 
                 files={selectedFiles} 
                 campaignIds={selectedCampaigns}
@@ -126,12 +126,14 @@ const Index = () => {
               variant="outline"
               onClick={handleBack}
               disabled={currentStep === 0}
+              className="font-mono border-2 border-black hover:bg-shopify-yellow disabled:opacity-50"
             >
               Back
             </Button>
             <Button
               onClick={handleNext}
               disabled={isNextDisabled()}
+              className="font-mono bg-black text-white hover:bg-shopify-yellow hover:text-black disabled:opacity-50"
             >
               {currentStep === STEPS.length - 1 ? "Preview & Upload" : "Next"}
             </Button>
@@ -140,9 +142,9 @@ const Index = () => {
       </main>
 
       <Dialog open={showPreview} onOpenChange={setShowPreview}>
-        <DialogContent className="max-w-4xl">
+        <DialogContent className="max-w-4xl bg-white border-2 border-black rounded-none">
           <DialogHeader>
-            <DialogTitle>Preview & Confirm</DialogTitle>
+            <DialogTitle className="font-mono">Preview & Confirm</DialogTitle>
           </DialogHeader>
           <Preview files={selectedFiles} campaignIds={selectedCampaigns} />
         </DialogContent>

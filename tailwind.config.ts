@@ -19,6 +19,10 @@ export default {
     },
     extend: {
       colors: {
+        shopify: {
+          yellow: "#FFF000",
+          black: "#000000",
+        },
         meta: {
           blue: "#0866FF",
           gray: "#F0F2F5",
@@ -58,12 +62,8 @@ export default {
         },
       },
       fontFamily: {
+        mono: ["Roboto Mono", "monospace"],
         sans: ["Inter", "sans-serif"],
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
       },
     },
   },
