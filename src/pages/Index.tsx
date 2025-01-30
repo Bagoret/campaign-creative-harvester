@@ -83,7 +83,7 @@ const Index = () => {
           <StepIndicator currentStep={currentStep} steps={STEPS} />
         </div>
 
-        <div className="bg-white rounded-none border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="bg-white rounded-none border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(255,240,0,1)]">
           {currentStep === 0 && (
             <div>
               <h2 className="text-lg font-mono mb-4">Upload Images</h2>
@@ -126,14 +126,14 @@ const Index = () => {
               variant="outline"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="font-mono border-2 border-black hover:bg-gray-100 disabled:opacity-50"
+              className="font-mono border-2 border-black hover:bg-gray-100 disabled:opacity-50 shadow-[2px_2px_0px_0px_rgba(255,240,0,1)]"
             >
               Back
             </Button>
             <Button
               onClick={handleNext}
               disabled={isNextDisabled()}
-              className="font-mono bg-black text-white hover:bg-gray-800 disabled:opacity-50"
+              className="font-mono bg-black text-white hover:bg-gray-800 disabled:opacity-50 shadow-[2px_2px_0px_0px_rgba(255,240,0,1)]"
             >
               {currentStep === STEPS.length - 1 ? "Preview & Upload" : "Next"}
             </Button>
@@ -142,7 +142,7 @@ const Index = () => {
       </main>
 
       <Dialog open={showPreview} onOpenChange={setShowPreview}>
-        <DialogContent className="max-w-4xl bg-white border-2 border-black rounded-none">
+        <DialogContent className="max-w-4xl bg-white border-2 border-black rounded-none shadow-[4px_4px_0px_0px_rgba(255,240,0,1)]">
           <DialogHeader>
             <DialogTitle className="font-mono">Preview & Confirm</DialogTitle>
           </DialogHeader>
