@@ -68,7 +68,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-shopify-yellow">
       <header className="bg-black text-white border-b border-black">
         <div className="container py-4">
           <div className="flex items-center justify-between">
@@ -126,14 +126,14 @@ const Index = () => {
               variant="outline"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="font-mono border-2 border-black hover:bg-gray-100 disabled:opacity-50"
+              className="font-mono border-2 border-black hover:bg-shopify-yellow disabled:opacity-50"
             >
               Back
             </Button>
             <Button
               onClick={handleNext}
               disabled={isNextDisabled()}
-              className="font-mono bg-black text-white hover:bg-gray-800 disabled:opacity-50"
+              className="font-mono bg-black text-white hover:bg-shopify-yellow hover:text-black disabled:opacity-50"
             >
               {currentStep === STEPS.length - 1 ? "Preview & Upload" : "Next"}
             </Button>
