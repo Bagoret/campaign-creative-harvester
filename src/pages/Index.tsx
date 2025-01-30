@@ -7,20 +7,45 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Preview } from "@/components/preview/Preview";
 import { StepIndicator } from "@/components/steps/StepIndicator";
 import { AdConfigForm, AdConfig } from "@/components/forms/AdConfigForm";
-import { LayoutGrid } from "lucide-react";
+import { LayoutGrid, Upload, ImageIcon, Target, Settings, BarChart4 } from "lucide-react";
 
 const STEPS = [
-  { title: "Upload", description: "Upload your images" },
-  { title: "Select", description: "Choose campaigns" },
-  { title: "Configure", description: "Set up your ads" },
-  { title: "Review", description: "Preview and confirm" },
+  { id: 'campaign', title: 'Campaign Setup', icon: BarChart4, description: "Set up your campaign" },
+  { id: 'adset', title: 'Ad Set Configuration', icon: Target, description: "Configure your ad set" },
+  { id: 'creative', title: 'Creative Upload', icon: ImageIcon, description: "Upload your creatives" },
+  { id: 'review', title: 'Review & Submit', icon: Settings, description: "Review and publish" }
 ];
 
 const Index = () => {
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState('campaign');
   const [showPreview, setShowPreview] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [selectedCampaigns, setSelectedCampaigns] = useState<string[]>([]);
+  const [dragActive, setDragActive] = useState(false);
+  
+  const [campaignSettings, setCampaignSettings] = useState({
+    name: '',
+    objective: 'CONVERSIONS',
+    budgetType: 'DAILY',
+    budgetAmount: '',
+    cboEnabled: false
+  });
+
+  const [adSetSettings, setAdSetSettings] = useState({
+    name: '',
+    targeting: {
+      age_min: 18,
+      age_max: 65,
+      gender: 'ALL',
+      locations: [],
+      interests: []
+    },
+    placement: 'AUTOMATIC',
+    optimization: 'CONVERSIONS',
+    startDate: '',
+    endDate: ''
+  });
+
   const [adConfig, setAdConfig] = useState<AdConfig>({
     headline: "",
     primaryText: "",
@@ -28,10 +53,6 @@ const Index = () => {
     callToAction: "SHOP_NOW",
     destinationUrl: "",
   });
-
-  const handleFilesSelected = (files: File[]) => {
-    setSelectedFiles(files);
-  };
 
   const handleCampaignSelect = (campaignId: string) => {
     setSelectedCampaigns(prev => 
@@ -42,29 +63,142 @@ const Index = () => {
   };
 
   const handleNext = () => {
-    if (currentStep < STEPS.length - 1) {
-      setCurrentStep(prev => prev + 1);
+    const currentIndex = STEPS.findIndex(step => step.id === currentStep);
+    if (currentIndex < STEPS.length - 1) {
+      setCurrentStep(STEPS[currentIndex + 1].id);
     } else {
       setShowPreview(true);
     }
   };
 
   const handleBack = () => {
-    if (currentStep > 0) {
-      setCurrentStep(prev => prev - 1);
+    const currentIndex = STEPS.findIndex(step => step.id === currentStep);
+    if (currentIndex > 0) {
+      setCurrentStep(STEPS[currentIndex - 1].id);
     }
   };
 
   const isNextDisabled = () => {
     switch (currentStep) {
-      case 0:
+      case 'campaign':
+        return !campaignSettings.name || !campaignSettings.budgetAmount;
+      case 'adset':
+        return !adSetSettings.name;
+      case 'creative':
         return selectedFiles.length === 0;
-      case 1:
-        return selectedCampaigns.length === 0;
-      case 2:
-        return !adConfig.headline || !adConfig.primaryText || !adConfig.destinationUrl;
       default:
         return false;
+    }
+  };
+
+  const renderStepContent = () => {
+    switch (currentStep) {
+      case 'campaign':
+        return (
+          <div className="space-y-6">
+            <div className="grid gap-4">
+              <div>
+                <label className="block text-sm font-mono mb-1">Campaign Name</label>
+                <input
+                  type="text"
+                  className="w-full px-3 py-2 border rounded-md font-mono"
+                  value={campaignSettings.name}
+                  onChange={e => setCampaignSettings(prev => ({
+                    ...prev,
+                    name: e.target.value
+                  }))}
+                  placeholder="Enter campaign name..."
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-mono mb-1">Campaign Objective</label>
+                <select 
+                  className="w-full px-3 py-2 border rounded-md font-mono"
+                  value={campaignSettings.objective}
+                  onChange={e => setCampaignSettings(prev => ({
+                    ...prev,
+                    objective: e.target.value
+                  }))}
+                >
+                  <option value="CONVERSIONS">Conversions</option>
+                  <option value="AWARENESS">Brand Awareness</option>
+                  <option value="TRAFFIC">Traffic</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-mono mb-1">Budget</label>
+                <div className="flex gap-4">
+                  <select
+                    className="flex-1 px-3 py-2 border rounded-md font-mono"
+                    value={campaignSettings.budgetType}
+                    onChange={e => setCampaignSettings(prev => ({
+                      ...prev,
+                      budgetType: e.target.value
+                    }))}
+                  >
+                    <option value="DAILY">Daily Budget</option>
+                    <option value="LIFETIME">Lifetime Budget</option>
+                  </select>
+                  <input
+                    type="number"
+                    placeholder="Amount"
+                    className="w-32 px-3 py-2 border rounded-md font-mono"
+                    value={campaignSettings.budgetAmount}
+                    onChange={e => setCampaignSettings(prev => ({
+                      ...prev,
+                      budgetAmount: e.target.value
+                    }))}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'adset':
+        return (
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-lg font-mono mb-4">Select Campaigns</h2>
+              <CampaignList 
+                onSelect={handleCampaignSelect} 
+                selectedCampaigns={selectedCampaigns} 
+              />
+            </div>
+          </div>
+        );
+
+      case 'creative':
+        return (
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-lg font-mono mb-4">Upload Images</h2>
+              <ImageUploader onFilesSelected={setSelectedFiles} />
+            </div>
+            <div className="space-y-4">
+              <AdConfigForm 
+                config={adConfig}
+                onChange={setAdConfig}
+              />
+            </div>
+          </div>
+        );
+
+      case 'review':
+        return (
+          <div>
+            <h2 className="text-lg font-mono mb-4">Review</h2>
+            <Preview 
+              files={selectedFiles} 
+              campaignIds={selectedCampaigns}
+            />
+          </div>
+        );
+
+      default:
+        return null;
     }
   };
 
@@ -92,54 +226,38 @@ const Index = () => {
       <main className="max-w-[1200px] mx-auto px-4 py-8">
         {/* Step Progress */}
         <div className="mb-8">
-          <StepIndicator currentStep={currentStep} steps={STEPS} />
+          <div className="flex justify-between">
+            {STEPS.map((step, index) => (
+              <div key={step.id} className="flex items-center">
+                <div 
+                  className={`flex flex-col items-center ${
+                    currentStep === step.id ? 'text-black' : 'text-gray-400'
+                  }`}
+                >
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center
+                    ${currentStep === step.id ? 'bg-[#FFF000]' : 'bg-gray-100'}`}>
+                    <step.icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-sm mt-2 font-mono">{step.title}</span>
+                </div>
+                {index < STEPS.length - 1 && (
+                  <div className="w-full h-px bg-gray-200 mx-4 mt-5" />
+                )}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Content Area */}
         <div className="bg-[#FFF000] rounded-none border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          {currentStep === 0 && (
-            <div>
-              <h2 className="text-lg font-mono mb-4">Upload Images</h2>
-              <ImageUploader onFilesSelected={setSelectedFiles} />
-            </div>
-          )}
-
-          {currentStep === 1 && (
-            <div>
-              <h2 className="text-lg font-mono mb-4">Select Campaigns</h2>
-              <CampaignList 
-                onSelect={handleCampaignSelect} 
-                selectedCampaigns={selectedCampaigns} 
-              />
-            </div>
-          )}
-
-          {currentStep === 2 && (
-            <div>
-              <h2 className="text-lg font-mono mb-4">Configure Ads</h2>
-              <AdConfigForm 
-                config={adConfig}
-                onChange={setAdConfig}
-              />
-            </div>
-          )}
-
-          {currentStep === 3 && (
-            <div>
-              <h2 className="text-lg font-mono mb-4">Review</h2>
-              <Preview 
-                files={selectedFiles} 
-                campaignIds={selectedCampaigns}
-              />
-            </div>
-          )}
-
+          {renderStepContent()}
+          
           {/* Navigation Buttons */}
           <div className="mt-8 flex justify-between">
             <Button
               variant="outline"
               onClick={handleBack}
-              disabled={currentStep === 0}
+              disabled={currentStep === STEPS[0].id}
               className="font-mono border-2 border-black hover:bg-black hover:text-white disabled:opacity-50"
             >
               Previous
@@ -149,7 +267,7 @@ const Index = () => {
               disabled={isNextDisabled()}
               className="font-mono bg-black text-white hover:bg-black/80 disabled:opacity-50"
             >
-              {currentStep === STEPS.length - 1 ? "Preview & Upload" : "Next"}
+              {currentStep === STEPS[STEPS.length - 1].id ? "Preview & Upload" : "Next"}
             </Button>
           </div>
         </div>
