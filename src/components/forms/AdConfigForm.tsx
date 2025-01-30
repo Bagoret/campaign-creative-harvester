@@ -52,7 +52,7 @@ export const AdConfigForm = ({ onChange, config }: AdConfigFormProps) => {
       <div>
         <label className="text-sm font-medium">Description (Optional)</label>
         <Input
-          value={config.description || ""}
+          value={config.description ?? ""}
           onChange={(e) => handleChange("description", e.target.value)}
           placeholder="Enter a description"
           className="mt-1"

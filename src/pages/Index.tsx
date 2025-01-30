@@ -54,7 +54,7 @@ const Index = () => {
     endDate: ''
   });
 
-  const [adConfig, setAdConfig] = useState({
+  const [adConfig, setAdConfig] = useState<AdConfig>({
     headline: "",
     primaryText: "",
     description: "",
