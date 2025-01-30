@@ -69,20 +69,24 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Header */}
       <header className="bg-black text-white border-b border-black">
-        <div className="container py-4">
+        <div className="max-w-[1200px] mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-mono">Meta Ads Manager</h1>
+            <h1 className="text-xl font-mono">Meta Ads Manager</h1>
             <AdAccountSelector />
           </div>
         </div>
       </header>
 
-      <main className="container py-8">
+      {/* Main Content */}
+      <main className="max-w-[1200px] mx-auto px-4 py-8">
+        {/* Step Progress */}
         <div className="mb-8">
           <StepIndicator currentStep={currentStep} steps={STEPS} />
         </div>
 
+        {/* Content Area */}
         <div className="bg-[#FFF000] rounded-none border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           {currentStep === 0 && (
             <div>
@@ -121,14 +125,15 @@ const Index = () => {
             </div>
           )}
 
-          <div className="mt-6 flex justify-between">
+          {/* Navigation Buttons */}
+          <div className="mt-8 flex justify-between">
             <Button
               variant="outline"
               onClick={handleBack}
               disabled={currentStep === 0}
               className="font-mono border-2 border-black hover:bg-black hover:text-white disabled:opacity-50"
             >
-              Back
+              Previous
             </Button>
             <Button
               onClick={handleNext}
