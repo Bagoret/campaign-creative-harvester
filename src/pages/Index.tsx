@@ -79,7 +79,7 @@ const Index = () => {
       </header>
 
       <main className="container py-8">
-        <div className="mb-8 bg-shopify-yellow p-8">
+        <div className="mb-8">
           <StepIndicator currentStep={currentStep} steps={STEPS} />
         </div>
 
