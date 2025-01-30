@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Preview } from "@/components/preview/Preview";
 import { StepIndicator } from "@/components/steps/StepIndicator";
 import { AdConfigForm, AdConfig } from "@/components/forms/AdConfigForm";
+import { LayoutGrid } from "lucide-react";
 
 const STEPS = [
   { title: "Upload", description: "Upload your images" },
@@ -73,8 +74,16 @@ const Index = () => {
       <header className="bg-black text-white border-b border-black">
         <div className="max-w-[1200px] mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-mono">Meta Ads Manager</h1>
-            <AdAccountSelector />
+            <div className="flex items-center gap-3">
+              <LayoutGrid className="w-5 h-5" />
+              <h1 className="text-xl font-mono">Meta Ads Manager</h1>
+            </div>
+            <div className="flex items-center gap-2">
+              <button className="px-4 py-2 text-white hover:bg-white/10 rounded-md font-mono">
+                Save Draft
+              </button>
+              <AdAccountSelector />
+            </div>
           </div>
         </div>
       </header>
@@ -91,7 +100,7 @@ const Index = () => {
           {currentStep === 0 && (
             <div>
               <h2 className="text-lg font-mono mb-4">Upload Images</h2>
-              <ImageUploader onFilesSelected={handleFilesSelected} />
+              <ImageUploader onFilesSelected={setSelectedFiles} />
             </div>
           )}
 
