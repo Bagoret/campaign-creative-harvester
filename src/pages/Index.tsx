@@ -68,7 +68,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-shopify-yellow">
+    <div className="min-h-screen bg-white">
       <header className="bg-black text-white border-b border-black">
         <div className="container py-4">
           <div className="flex items-center justify-between">
@@ -83,7 +83,7 @@ const Index = () => {
           <StepIndicator currentStep={currentStep} steps={STEPS} />
         </div>
 
-        <div className="bg-white rounded-none border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="bg-[#FFF000] rounded-none border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           {currentStep === 0 && (
             <div>
               <h2 className="text-lg font-mono mb-4">Upload Images</h2>
@@ -126,14 +126,14 @@ const Index = () => {
               variant="outline"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="font-mono border-2 border-black hover:bg-shopify-yellow disabled:opacity-50"
+              className="font-mono border-2 border-black hover:bg-black hover:text-white disabled:opacity-50"
             >
               Back
             </Button>
             <Button
               onClick={handleNext}
               disabled={isNextDisabled()}
-              className="font-mono bg-black text-white hover:bg-shopify-yellow hover:text-black disabled:opacity-50"
+              className="font-mono bg-black text-white hover:bg-black/80 disabled:opacity-50"
             >
               {currentStep === STEPS.length - 1 ? "Preview & Upload" : "Next"}
             </Button>
