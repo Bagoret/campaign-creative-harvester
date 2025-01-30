@@ -5,7 +5,7 @@ import { AdAccountSelector } from "@/components/accounts/AdAccountSelector";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Preview } from "@/components/preview/Preview";
-import { AdConfigForm } from "@/components/forms/AdConfigForm";
+import { AdConfigForm, type AdConfig } from "@/components/forms/AdConfigForm";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { 
   Upload, 
