@@ -1,13 +1,21 @@
-import { useState } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { ImageUploader } from "@/components/upload/ImageUploader";
 import { CampaignList } from "@/components/campaigns/CampaignList";
 import { AdAccountSelector } from "@/components/accounts/AdAccountSelector";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Preview } from "@/components/preview/Preview";
-import { StepIndicator } from "@/components/steps/StepIndicator";
-import { AdConfigForm, AdConfig } from "@/components/forms/AdConfigForm";
-import { LayoutGrid, Upload, ImageIcon, Target, Settings, BarChart4 } from "lucide-react";
+import { AdConfigForm } from "@/components/forms/AdConfigForm";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { 
+  Upload, 
+  ImageIcon,
+  Settings,
+  LayoutGrid,
+  Target,
+  BarChart4,
+  AlertCircle
+} from "lucide-react";
 
 const STEPS = [
   { id: 'campaign', title: 'Campaign Setup', icon: BarChart4, description: "Set up your campaign" },
@@ -46,7 +54,7 @@ const Index = () => {
     endDate: ''
   });
 
-  const [adConfig, setAdConfig] = useState<AdConfig>({
+  const [adConfig, setAdConfig] = useState({
     headline: "",
     primaryText: "",
     description: "",
@@ -96,25 +104,37 @@ const Index = () => {
       case 'campaign':
         return (
           <div className="space-y-6">
+            <Alert className="bg-[#FFE300] border-l-4 border-[#E6CD00]">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Important Settings</AlertTitle>
+              <AlertDescription>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>• Campaign budget will be distributed across all ad sets</li>
+                  <li>• Define clear objectives for better performance</li>
+                  <li>• Enable CBO for automated budget optimization</li>
+                  <li>• Review Meta's advertising policies before proceeding</li>
+                </ul>
+              </AlertDescription>
+            </Alert>
+
             <div className="grid gap-4">
               <div>
-                <label className="block text-sm font-mono mb-1">Campaign Name</label>
+                <label className="block text-sm font-medium mb-1">Campaign Name</label>
                 <input
                   type="text"
-                  className="w-full px-3 py-2 border rounded-md font-mono"
+                  className="w-full px-3 py-2 border rounded-md"
                   value={campaignSettings.name}
                   onChange={e => setCampaignSettings(prev => ({
                     ...prev,
                     name: e.target.value
                   }))}
-                  placeholder="Enter campaign name..."
                 />
               </div>
               
               <div>
-                <label className="block text-sm font-mono mb-1">Campaign Objective</label>
+                <label className="block text-sm font-medium mb-1">Campaign Objective</label>
                 <select 
-                  className="w-full px-3 py-2 border rounded-md font-mono"
+                  className="w-full px-3 py-2 border rounded-md"
                   value={campaignSettings.objective}
                   onChange={e => setCampaignSettings(prev => ({
                     ...prev,
@@ -124,14 +144,16 @@ const Index = () => {
                   <option value="CONVERSIONS">Conversions</option>
                   <option value="AWARENESS">Brand Awareness</option>
                   <option value="TRAFFIC">Traffic</option>
+                  <option value="ENGAGEMENT">Engagement</option>
+                  <option value="APP_INSTALLS">App Installs</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-sm font-mono mb-1">Budget</label>
+                <label className="block text-sm font-medium mb-1">Budget Type</label>
                 <div className="flex gap-4">
                   <select
-                    className="flex-1 px-3 py-2 border rounded-md font-mono"
+                    className="flex-1 px-3 py-2 border rounded-md"
                     value={campaignSettings.budgetType}
                     onChange={e => setCampaignSettings(prev => ({
                       ...prev,
@@ -144,7 +166,7 @@ const Index = () => {
                   <input
                     type="number"
                     placeholder="Amount"
-                    className="w-32 px-3 py-2 border rounded-md font-mono"
+                    className="w-32 px-3 py-2 border rounded-md"
                     value={campaignSettings.budgetAmount}
                     onChange={e => setCampaignSettings(prev => ({
                       ...prev,
@@ -153,6 +175,22 @@ const Index = () => {
                   />
                 </div>
               </div>
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  id="cbo"
+                  checked={campaignSettings.cboEnabled}
+                  onChange={e => setCampaignSettings(prev => ({
+                    ...prev,
+                    cboEnabled: e.target.checked
+                  }))}
+                  className="rounded border-gray-300"
+                />
+                <label htmlFor="cbo" className="text-sm">
+                  Enable Campaign Budget Optimization (CBO)
+                </label>
+              </div>
             </div>
           </div>
         );
@@ -160,6 +198,19 @@ const Index = () => {
       case 'adset':
         return (
           <div className="space-y-6">
+            <Alert className="bg-[#FFE300] border-l-4 border-[#E6CD00]">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Targeting Guidelines</AlertTitle>
+              <AlertDescription>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>• Define specific audience demographics for better reach</li>
+                  <li>• Consider location-based targeting for local campaigns</li>
+                  <li>• Use interest targeting to reach relevant audiences</li>
+                  <li>• Set appropriate schedule for maximum impact</li>
+                </ul>
+              </AlertDescription>
+            </Alert>
+
             <div>
               <h2 className="text-lg font-mono mb-4">Select Campaigns</h2>
               <CampaignList 
@@ -173,6 +224,19 @@ const Index = () => {
       case 'creative':
         return (
           <div className="space-y-6">
+            <Alert className="bg-[#FFE300] border-l-4 border-[#E6CD00]">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Creative Best Practices</AlertTitle>
+              <AlertDescription>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>• Use high-quality images (1200x628px recommended)</li>
+                  <li>• Keep text under 20% of the image area</li>
+                  <li>• Write clear, compelling headlines</li>
+                  <li>• Test different CTAs for better performance</li>
+                </ul>
+              </AlertDescription>
+            </Alert>
+
             <div>
               <h2 className="text-lg font-mono mb-4">Upload Images</h2>
               <ImageUploader onFilesSelected={setSelectedFiles} />
@@ -188,8 +252,24 @@ const Index = () => {
 
       case 'review':
         return (
-          <div>
-            <h2 className="text-lg font-mono mb-4">Review</h2>
+          <div className="space-y-6">
+            <div className="bg-gray-50 p-4 rounded-lg">
+              <h3 className="font-medium mb-3">Campaign Details</h3>
+              <div className="grid gap-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Name:</span>
+                  <span>{campaignSettings.name}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Objective:</span>
+                  <span>{campaignSettings.objective}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Budget:</span>
+                  <span>{campaignSettings.budgetType} - ${campaignSettings.budgetAmount}</span>
+                </div>
+              </div>
+            </div>
             <Preview 
               files={selectedFiles} 
               campaignIds={selectedCampaigns}
