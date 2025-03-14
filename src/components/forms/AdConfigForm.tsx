@@ -1,5 +1,7 @@
+
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 
 export interface AdConfig {
   headline: string;
@@ -41,18 +43,18 @@ export const AdConfigForm = ({ onChange, config }: AdConfigFormProps) => {
 
       <div>
         <label className="text-sm font-medium">Primary Text</label>
-        <Input
+        <Textarea
           value={config.primaryText}
           onChange={(e) => handleChange("primaryText", e.target.value)}
           placeholder="Enter your primary text"
-          className="mt-1"
+          className="mt-1 min-h-[80px]"
         />
       </div>
 
       <div>
         <label className="text-sm font-medium">Description (Optional)</label>
         <Input
-          value={config.description ?? ""}
+          value={config.description || ""}
           onChange={(e) => handleChange("description", e.target.value)}
           placeholder="Enter a description"
           className="mt-1"
@@ -71,7 +73,7 @@ export const AdConfigForm = ({ onChange, config }: AdConfigFormProps) => {
           <SelectContent>
             {CTA_OPTIONS.map((cta) => (
               <SelectItem key={cta} value={cta}>
-                {cta.replace("_", " ")}
+                {cta.replace(/_/g, " ")}
               </SelectItem>
             ))}
           </SelectContent>
