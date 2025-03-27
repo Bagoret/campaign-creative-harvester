@@ -2,6 +2,7 @@
 import { AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { CampaignList } from "@/components/campaigns/CampaignList";
+import { Badge } from "@/components/ui/badge";
 
 interface AdSetConfigStepProps {
   onSelect: (campaignId: string) => void;
@@ -28,7 +29,14 @@ export const AdSetConfigStep = ({
       </Alert>
 
       <div>
-        <h2 className="text-lg font-mono mb-4">Select Campaigns</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-mono">Select Campaigns</h2>
+          {selectedCampaigns.length > 0 && (
+            <Badge variant="outline" className="bg-[#FFF000]">
+              {selectedCampaigns.length} selected
+            </Badge>
+          )}
+        </div>
         <CampaignList 
           onSelect={onSelect} 
           selectedCampaigns={selectedCampaigns} 
